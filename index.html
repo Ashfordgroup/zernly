@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Zernly</title>
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --surface: #ffffff;
+        --ink: #1c1a15;
+        --ink-soft: #55503f;
+        --line: #e3e0d4;
+        --accent: #b97e0a;
+        --accent-strong: #96660a;
+        --accent-ink: #ffffff;
+        --chip-bg: #fdf3d8;
+        --chip-ink: #7a5504;
+        --shadow: 0 1px 2px rgba(28, 26, 21, 0.05), 0 8px 24px rgba(28, 26, 21, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161511;
+          --surface: #201e1a;
+          --ink: #f2efe6;
+          --ink-soft: #b6b0a1;
+          --line: #3a372e;
+          --accent: #e8b93e;
+          --accent-strong: #f2cd63;
+          --accent-ink: #1c1a15;
+          --chip-bg: #38301a;
+          --chip-ink: #f2cd63;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .wrap {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 56px 24px 48px;
+      }
+
+      /* ---------- Header ---------- */
+      header { max-width: 680px; }
+      .wordmark {
+        margin: 0;
+        font-size: clamp(2.6rem, 7vw, 3.6rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .wordmark .dot { color: var(--accent); }
+      .tagline {
+        margin: 18px 0 0;
+        font-size: clamp(1.25rem, 3.4vw, 1.6rem);
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+      }
+      .intro {
+        margin: 16px 0 0;
+        font-size: 1.05rem;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Cards ---------- */
+      .grid {
+        margin-top: 44px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 28px 28px 30px;
+        display: flex;
+        flex-direction: column;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+      }
+      .card p {
+        margin: 12px 0 0;
+        color: var(--ink-soft);
+        font-size: 1rem;
+        flex: 1;
+      }
+      .card .price {
+        margin-top: 16px;
+        flex: none;
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 1.02rem;
+      }
+      .btn {
+        margin-top: 24px;
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 600;
+        font-size: 0.98rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+      .btn:hover, .btn:focus-visible { background: var(--accent-strong); }
+      .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 52px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft);
+        font-size: 0.98rem;
+      }
+      footer p { margin: 0; }
+      footer p + p { margin-top: 8px; }
+      footer a {
+        color: var(--accent-strong);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        display: inline-block;
+        padding: 4px 0;
+      }
+      @media (prefers-color-scheme: dark) {
+        footer a { color: var(--accent); }
+      }
+      .made { font-weight: 600; color: var(--ink); }
+
+      @media (max-width: 680px) {
+        .wrap { padding: 40px 18px 40px; }
+        .grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+        .card { padding: 24px 22px 26px; }
+        .btn { width: 100%; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1 class="wordmark">Zernly</h1>
+        <p class="tagline">Four tiny tools that turn happy customers into new customers.</p>
+        <p class="intro">Each tool below is built and working. They are not open to the public yet — if one of them would help your business, use its button to tell us. Your email app will open with the product already named; just press send.</p>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>PageKit</h2>
+          <p>PageKit puts your links, up to three client testimonials, and a booking-request button on one page. You edit everything in your browser — your name, a bio line, an accent color, and up to six links — while a live preview updates as you type. When it looks right, copy the page or download it as a single file you can host anywhere. Booking requests open the visitor's own email app, addressed to you. There is no account and no sign-up, and nothing you type into the builder is sent or stored anywhere.</p>
+          <p class="price">Free to start · $29 one-time</p>
+          <a class="btn" href="mailto:hello@getzernly.com?subject=PageKit%20interest">I'm interested in PageKit</a>
+        </section>
+
+        <section class="card">
+          <h2>Praise Wall</h2>
+          <p>Praise Wall turns the testimonials you already have into a shareable wall of praise. Add each one with a name, a role or context line, the text, and a 1–5 star rating, then choose a grid or single-column layout and an accent color. Copy the embed code to place the wall on your website, or download it as a standalone file. Everything runs in your browser — the testimonials you add are never uploaded.</p>
+          <p class="price">Free to start · $19/month</p>
+          <a class="btn" href="mailto:hello@getzernly.com?subject=Praise%20Wall%20interest">I'm interested in Praise Wall</a>
+        </section>
+
+        <section class="card">
+          <h2>ReviewCard Studio</h2>
+          <p>ReviewCard Studio makes a printable card that asks your customers to review your business on Google. You paste your own Google review link, and the page builds a real QR code for it right in your browser — no data leaves the page. Print the card for your counter, or save it as a PNG. The page also includes six fill-in reply templates — from a five-star thank-you to a calm reply for a negative review — each with a copy button, so answering reviews takes minutes instead of staring at a blank box.</p>
+          <p class="price">Free to start · $29 one-time</p>
+          <a class="btn" href="mailto:hello@getzernly.com?subject=ReviewCard%20Studio%20interest">I'm interested in ReviewCard Studio</a>
+        </section>
+
+        <section class="card">
+          <h2>ShareCard</h2>
+          <p>ShareCard makes social cards for your milestones and launches. Pick one of four templates — a big milestone number, a progress update toward a goal you set, a before-and-after, or a quote — add your own words and numbers, choose one of five color themes, and download a finished 1200×630 PNG, the standard size for link and social posts. It runs entirely in your browser, with no account and no uploads.</p>
+          <p class="price">Free to start · $9/month</p>
+          <a class="btn" href="mailto:hello@getzernly.com?subject=ShareCard%20interest">I'm interested in ShareCard</a>
+        </section>
+      </main>
+
+      <footer>
+        <p>Questions about any of the four tools? Email <a href="mailto:hello@getzernly.com">hello@getzernly.com</a>.</p>
+        <p class="made">Made with Zernly.</p>
+      </footer>
+    </div>
+  </body>
+</html>
