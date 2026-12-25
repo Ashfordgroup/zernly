@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>PageKit — Zernly</title>
+    <meta name="description" content="PageKit is a links page builder you edit in your browser. No account, nothing stored. Free to start, $29 one-time." />
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --surface: #ffffff;
+        --ink: #1c1a15;
+        --ink-soft: #55503f;
+        --line: #e3e0d4;
+        --accent: #b97e0a;
+        --accent-strong: #96660a;
+        --accent-ink: #ffffff;
+        --chip-bg: #fdf3d8;
+        --chip-ink: #7a5504;
+        --shadow: 0 1px 2px rgba(28, 26, 21, 0.05), 0 8px 24px rgba(28, 26, 21, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161511;
+          --surface: #201e1a;
+          --ink: #f2efe6;
+          --ink-soft: #b6b0a1;
+          --line: #3a372e;
+          --accent: #e8b93e;
+          --accent-strong: #f2cd63;
+          --accent-ink: #1c1a15;
+          --chip-bg: #38301a;
+          --chip-ink: #f2cd63;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 56px 24px 48px; }
+      header { max-width: 680px; }
+      .wordmark { margin: 0; font-size: clamp(2.6rem, 7vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+      .wordmark .dot { color: var(--accent); }
+      .wordmark a { color: inherit; text-decoration: none; }
+      .tagline { margin: 18px 0 0; font-size: clamp(1.25rem, 3.4vw, 1.6rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+      .intro { margin: 16px 0 0; font-size: 1.05rem; color: var(--ink-soft); }
+      .section { margin-top: 44px; max-width: 760px; }
+      .section h2 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+      .section p { margin: 12px 0 0; color: var(--ink-soft); font-size: 1rem; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 28px 28px 30px; margin-top: 20px; }
+      .card h3 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+      .card p { margin: 10px 0 0; color: var(--ink-soft); font-size: 1rem; }
+      .price { margin-top: 16px; color: var(--ink); font-weight: 700; font-size: 1.02rem; }
+      .btn { margin-top: 24px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: background-color 0.15s ease; }
+      .btn:hover, .btn:focus-visible { background: var(--accent-strong); }
+      .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 0.98rem; }
+      th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tr:last-child th, tr:last-child td { border-bottom: none; }
+      th { font-weight: 700; color: var(--ink); width: 38%; }
+      td { color: var(--ink-soft); }
+      footer { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.98rem; }
+      footer p { margin: 0; }
+      footer p + p { margin-top: 8px; }
+      footer a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+      @media (prefers-color-scheme: dark) { footer a { color: var(--accent); } }
+      .made { font-weight: 600; color: var(--ink); }
+      .back { margin-top: 20px; }
+      .back a { color: var(--accent-strong); font-weight: 600; }
+      @media (max-width: 680px) {
+        .wrap { padding: 40px 18px 40px; }
+        .card { padding: 24px 22px 26px; }
+        .btn { width: 100%; justify-content: center; }
+        th { width: 44%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1 class="wordmark"><a href="index.html">Zernly</a></h1>
+        <p class="tagline">PageKit: one page for your links, testimonials, and a booking-request button.</p>
+        <p class="intro">PageKit puts your links, up to three client testimonials, and a booking-request button on one page. You edit everything in your browser while a live preview updates as you type. When it looks right, copy the page or download it as a single file you can host anywhere.</p>
+        <p class="price">Free to start · $29 one-time</p>
+        <a class="btn" href="mailto:hello@getzernly.com?subject=PageKit%20interest">Join the PageKit waitlist</a>
+      </header>
+
+      <main>
+        <section class="section">
+          <h2>What is PageKit?</h2>
+          <p>PageKit is a links page builder. It puts your name, a bio line, an accent color, and up to six links on one page, along with up to three client testimonials and a booking-request button. Booking requests open the visitor's own email app, addressed to you.</p>
+        </section>
+
+        <section class="section">
+          <h2>How much does PageKit cost?</h2>
+          <table>
+            <tr><th>Price</th><td>Free to start · $29 one-time</td></tr>
+            <tr><th>Links</th><td>Up to 6</td></tr>
+            <tr><th>Testimonials</th><td>Up to 3</td></tr>
+            <tr><th>Booking</th><td>Booking-request button that opens the visitor's email app, addressed to you</td></tr>
+            <tr><th>Editing</th><td>In your browser, with a live preview as you type</td></tr>
+            <tr><th>Output</th><td>Copy the page, or download it as a single file you can host anywhere</td></tr>
+            <tr><th>Account</th><td>None. No account and no sign-up</td></tr>
+            <tr><th>Data stored</th><td>Nothing you type into the builder is sent or stored anywhere</td></tr>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>How does PageKit compare with Carrd and Linktree?</h2>
+          <table>
+            <tr><th></th><td><strong>PageKit</strong></td><td><strong>Carrd</strong></td><td><strong>Linktree</strong></td></tr>
+            <tr><th>Account needed</th><td>No account</td><td>Hosted account</td><td>Hosted account</td></tr>
+            <tr><th>Where the page lives</th><td>A downloadable single file you host anywhere</td><td>Hosted on Carrd</td><td>Hosted on Linktree</td></tr>
+            <tr><th>Price model</th><td>Free to start, $29 one-time</td><td>Paid plans</td><td>Free plan and paid plans</td></tr>
+          </table>
+          <p>Pick the hosted services if you want them to run the page for you. Pick PageKit if you want the file itself, with no account attached to it.</p>
+        </section>
+
+        <section class="section">
+          <h2>Does PageKit need an account?</h2>
+          <div class="card">
+            <h3>Does PageKit need an account?</h3>
+            <p>No. PageKit has no account and no sign-up. You open the builder in your browser and start editing.</p>
+          </div>
+          <div class="card">
+            <h3>How much does PageKit cost?</h3>
+            <p>PageKit is free to start and costs $29 one-time.</p>
+          </div>
+          <div class="card">
+            <h3>What can I put on a PageKit page?</h3>
+            <p>A PageKit page holds your name, a bio line, an accent color, up to six links, up to three client testimonials, and a booking-request button.</p>
+          </div>
+          <div class="card">
+            <h3>Where does my PageKit page live?</h3>
+            <p>You copy the finished page or download it as a single file, then host that file anywhere you like.</p>
+          </div>
+          <div class="card">
+            <h3>Is anything I type stored or sent anywhere?</h3>
+            <p>No. Nothing you type into the PageKit builder is sent or stored anywhere.</p>
+          </div>
+          <div class="card">
+            <h3>How do booking requests reach me?</h3>
+            <p>The booking-request button opens the visitor's own email app with the message addressed to you.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>How do I get PageKit?</h2>
+          <p>PageKit opens to its waitlist first. There is no checkout and no payment yet, just your place in line at the price shown.</p>
+          <a class="btn" href="mailto:hello@getzernly.com?subject=PageKit%20interest">Join the PageKit waitlist</a>
+          <p class="back"><a href="index.html">Back to all four Zernly tools</a></p>
+        </section>
+      </main>
+
+      <footer>
+        <p>Questions about any of the four tools? Email <a href="mailto:hello@getzernly.com">hello@getzernly.com</a>.</p>
+        <p class="made">Made with Zernly.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ReviewCard Studio — Zernly</title>
+    <meta name="description" content="ReviewCard Studio makes a printable Google review card with a real QR code built in your browser, plus six review-reply templates. Free to start, $29 one-time." />
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --surface: #ffffff;
+        --ink: #1c1a15;
+        --ink-soft: #55503f;
+        --line: #e3e0d4;
+        --accent: #b97e0a;
+        --accent-strong: #96660a;
+        --accent-ink: #ffffff;
+        --chip-bg: #fdf3d8;
+        --chip-ink: #7a5504;
+        --shadow: 0 1px 2px rgba(28, 26, 21, 0.05), 0 8px 24px rgba(28, 26, 21, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161511;
+          --surface: #201e1a;
+          --ink: #f2efe6;
+          --ink-soft: #b6b0a1;
+          --line: #3a372e;
+          --accent: #e8b93e;
+          --accent-strong: #f2cd63;
+          --accent-ink: #1c1a15;
+          --chip-bg: #38301a;
+          --chip-ink: #f2cd63;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 56px 24px 48px; }
+      header { max-width: 680px; }
+      .wordmark { margin: 0; font-size: clamp(2.6rem, 7vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+      .wordmark .dot { color: var(--accent); }
+      .wordmark a { color: inherit; text-decoration: none; }
+      .tagline { margin: 18px 0 0; font-size: clamp(1.25rem, 3.4vw, 1.6rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+      .intro { margin: 16px 0 0; font-size: 1.05rem; color: var(--ink-soft); }
+      .section { margin-top: 44px; max-width: 760px; }
+      .section h2 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+      .section p { margin: 12px 0 0; color: var(--ink-soft); font-size: 1rem; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 28px 28px 30px; margin-top: 20px; }
+      .card h3 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+      .card p { margin: 10px 0 0; color: var(--ink-soft); font-size: 1rem; }
+      .price { margin-top: 16px; color: var(--ink); font-weight: 700; font-size: 1.02rem; }
+      .btn { margin-top: 24px; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: background-color 0.15s ease; }
+      .btn:hover, .btn:focus-visible { background: var(--accent-strong); }
+      .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 0.98rem; }
+      th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tr:last-child th, tr:last-child td { border-bottom: none; }
+      th { font-weight: 700; color: var(--ink); width: 38%; }
+      td { color: var(--ink-soft); }
+      footer { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.98rem; }
+      footer p { margin: 0; }
+      footer p + p { margin-top: 8px; }
+      footer a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 4px 0; }
+      @media (prefers-color-scheme: dark) { footer a { color: var(--accent); } }
+      .made { font-weight: 600; color: var(--ink); }
+      .back { margin-top: 20px; }
+      .back a { color: var(--accent-strong); font-weight: 600; }
+      @media (max-width: 680px) {
+        .wrap { padding: 40px 18px 40px; }
+        .card { padding: 24px 22px 26px; }
+        .btn { width: 100%; justify-content: center; }
+        th { width: 44%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1 class="wordmark"><a href="index.html">Zernly</a></h1>
+        <p class="tagline">ReviewCard Studio: a printable card that asks customers to review you on Google.</p>
+        <p class="intro">ReviewCard Studio makes a printable card that asks your customers to review your business on Google. Paste your own Google review link and the page builds a real QR code for it right in your browser. Print the card for your counter, or save it as a PNG.</p>
+        <p class="price">Free to start · $29 one-time</p>
+        <a class="btn" href="mailto:hello@getzernly.com?subject=ReviewCard%20Studio%20interest">Join the ReviewCard Studio waitlist</a>
+      </header>
+
+      <main>
+        <section class="section">
+          <h2>What is ReviewCard Studio?</h2>
+          <p>ReviewCard Studio makes a printable Google review card. You paste your Google review link, the page builds a real QR code for that link in your browser, and you print the card or save it as a PNG. The page also includes six fill-in review-reply templates, each with a copy button.</p>
+        </section>
+
+        <section class="section">
+          <h2>How much does ReviewCard Studio cost?</h2>
+          <table>
+            <tr><th>Price</th><td>Free to start · $29 one-time</td></tr>
+            <tr><th>Input</th><td>Your own Google review link, pasted in</td></tr>
+            <tr><th>QR code</th><td>A real QR code for your link, built in your browser</td></tr>
+            <tr><th>Output</th><td>Print the card, or save it as a PNG</td></tr>
+            <tr><th>Reply templates</th><td>Six fill-in templates, from a five-star thank-you to a calm reply for a negative review, each with a copy button</td></tr>
+            <tr><th>Data</th><td>No data leaves the page while the QR code is built</td></tr>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>How does ReviewCard Studio compare with free QR review tools?</h2>
+          <p>Free tools exist that make a QR code card for a review link, and for the QR code alone they do the job. ReviewCard Studio puts two things on one page: the print-ready card with the QR code, and six fill-in reply templates for answering the reviews that come in. The price is $29 one-time.</p>
+          <table>
+            <tr><th></th><td><strong>ReviewCard Studio</strong></td><td><strong>Free QR review tools</strong></td></tr>
+            <tr><th>QR review card</th><td>Yes, print or save as PNG</td><td>Yes</td></tr>
+            <tr><th>Reply templates</th><td>Six fill-in templates with copy buttons</td><td>Generally no</td></tr>
+            <tr><th>Price</th><td>Free to start, $29 one-time</td><td>Free</td></tr>
+          </table>
+        </section>
+
+        <section class="section">
+          <h2>Does my review link leave the page?</h2>
+          <div class="card">
+            <h3>Does my review link leave the page?</h3>
+            <p>No. ReviewCard Studio builds the QR code in your browser, and no data leaves the page.</p>
+          </div>
+          <div class="card">
+            <h3>How much does ReviewCard Studio cost?</h3>
+            <p>ReviewCard Studio is free to start and costs $29 one-time.</p>
+          </div>
+          <div class="card">
+            <h3>What do I need to make a card?</h3>
+            <p>You need your own Google review link. Paste it in and the page builds a real QR code for it.</p>
+          </div>
+          <div class="card">
+            <h3>How do I use the finished card?</h3>
+            <p>Print the card for your counter, or save it as a PNG.</p>
+          </div>
+          <div class="card">
+            <h3>What are the reply templates for?</h3>
+            <p>The six fill-in templates help you answer reviews, from a five-star thank-you to a calm reply for a negative review. Each template has a copy button.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>How do I get ReviewCard Studio?</h2>
+          <p>ReviewCard Studio opens to its waitlist first. There is no checkout and no payment yet, just your place in line at the price shown.</p>
+          <a class="btn" href="mailto:hello@getzernly.com?subject=ReviewCard%20Studio%20interest">Join the ReviewCard Studio waitlist</a>
+          <p class="back"><a href="index.html">Back to all four Zernly tools</a></p>
+        </section>
+      </main>
+
+      <footer>
+        <p>Questions about any of the four tools? Email <a href="mailto:hello@getzernly.com">hello@getzernly.com</a>.</p>
+        <p class="made">Made with Zernly.</p>
+      </footer>
+    </div>
+  </body>
+</html>
